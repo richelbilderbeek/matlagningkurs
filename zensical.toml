@@ -1,0 +1,87 @@
+# Zensical configuration for 'Matlagningskurs'
+# See https://zensical.org/docs/setup/basics/
+#
+# Build the website:
+#
+#   pip install -r requirements.txt
+#   zensical build
+#
+# Preview the website locally:
+#
+#   zensical serve
+
+[project]
+site_name = "Matlagningskurs"
+site_url = "https://richelbilderbeek.github.io/matlagningkurs/"
+repo_url = "https://github.com/richelbilderbeek/matlagningkurs"
+repo_name = "richelbilderbeek/matlagningkurs"
+edit_uri = "blob/main/docs/"
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+  { "Välkommen" = "index.md" },
+]
+
+[project.theme]
+# Overrides of the theme, e.g. the 404 page
+custom_dir = "overrides"
+language = "sv"
+logo = "logo/cooking_logo.png"
+favicon = "logo/cooking_logo.png"
+font.text = "Lato"
+font.code = "JetBrains Mono"
+features = [
+  "toc.integrate",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.path",
+  "navigation.footer",
+  "navigation.expand",
+  "navigation.top",
+  "search.share",
+  "search.suggest",
+  "search.highlight",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.action.edit",
+  "content.action.view",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "orange"
+toggle.icon = "lucide/sun"
+toggle.name = "Byt till mörkt läge"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "orange"
+toggle.icon = "lucide/moon"
+toggle.name = "Byt till ljust läge"
+
+[project.markdown_extensions]
+toc.toc_depth = 2
+toc.permalink = true
+toc.permalink_title = "Ankarlänk till detta avsnitt"
+admonition = {}
+tables = {}
+attr_list = {}
+footnotes = {}
+md_in_html = {}
+pymdownx.details = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.snippets = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.keys = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.tasklist.custom_checkbox = true
