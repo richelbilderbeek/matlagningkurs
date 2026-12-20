@@ -76,6 +76,6 @@ convert_document() {
   } > "${markdown_filename}"
 }
 
-convert_document "matlagningskurs.odt" "kursboken" "Kursboken"
+convert_document "Matlagningskurs.docx" "kursboken" "Kursboken"
 convert_document "lektionskort_foer_matlagningskursen.docx" "lektionskort" "Lektionskort"
 convert_document "koeksregler.docx" "koeksregler" "Köksregler"

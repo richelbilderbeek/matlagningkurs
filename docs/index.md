@@ -10,7 +10,7 @@ på [Uppsala Makerspace](https://www.uppsalamakerspace.se/).
 
 Dokument    |Fil                                                                                                         |Webbsida
 ------------|------------------------------------------------------------------------------------------------------------|------------------------------
-Kursboken   |[Kursboken (`.odt`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/matlagningskurs.odt)        |[Kursboken](kursboken.md)
+Kursboken   |[Kursboken (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/Matlagningskurs.docx)        |[Kursboken](kursboken.md)
 Lektionskort|[Lektionskort (`.pdf`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.pdf) |[Lektionskort](lektionskort.md)
 Lektionskort|[Lektionskort (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.docx)|[Lektionskort](lektionskort.md)
 Köksregler  |[Köksregler (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/koeksregler.docx)         |[Köksregler](koeksregler.md)
