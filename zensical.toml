@@ -24,6 +24,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# Cooking theme, see docs/stylesheets/cooking.css
+extra_css = [
+  "stylesheets/cooking.css",
+]
+
 nav = [
   { "Välkommen" = "index.md" },
 ]

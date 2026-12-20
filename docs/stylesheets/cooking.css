@@ -1,0 +1,166 @@
+/*
+ * Cooking theme for the Matlagningskurs website.
+ *
+ * Ideas used:
+ *  - Header: a red-and-white checkered (gingham) tablecloth,
+ *    with steam rising from the chef's hat logo
+ *  - Tabs: a wooden cutting board
+ *  - Content background: white kitchen tiles
+ *  - Headings: a wooden spoon underline, and kitchen tools in front
+ */
+
+:root {
+  --tomato-red: #c8372d;
+  --tomato-red-dark: #9e2820;
+  --gingham-red: rgba(200, 55, 45, 0.55);
+  --wood-light: #c8955c;
+  --wood-dark: #8b5a2b;
+  --tile-line: rgba(0, 0, 0, 0.05);
+  --basil-green: #3f7d3a;
+}
+
+[data-md-color-scheme="slate"] {
+  --tile-line: rgba(255, 255, 255, 0.04);
+}
+
+/* Colours used by the theme itself */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--tomato-red);
+  --md-primary-fg-color--light: #d9564c;
+  --md-primary-fg-color--dark: var(--tomato-red-dark);
+  --md-accent-fg-color: var(--basil-green);
+  --md-typeset-a-color: var(--tomato-red-dark);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #ef7a70;
+}
+
+/* Header: a gingham tablecloth */
+.md-header {
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, var(--gingham-red) 50%, transparent 50%),
+    linear-gradient(var(--gingham-red) 50%, transparent 50%);
+  background-size: 24px 24px;
+  color: #fff;
+}
+
+/* Keep the text in the header readable on the tablecloth */
+.md-header__title,
+.md-header__button,
+.md-header .md-source {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.md-header__title .md-header__topic {
+  font-weight: 700;
+}
+
+/* The chef's hat logo on a white plate, with rising steam */
+.md-header__button.md-logo {
+  position: relative;
+}
+
+.md-header__button.md-logo img {
+  background: #fff;
+  border-radius: 50%;
+  padding: 2px;
+  box-shadow: 0 0 0 2px #eee, 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.md-header__button.md-logo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 6px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  filter: blur(2px);
+  animation: rise-steam 3s ease-in infinite;
+  pointer-events: none;
+}
+
+@keyframes rise-steam {
+  0% { transform: translate(-50%, 10px) scale(0.6); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translate(-30%, -14px) scale(1.4); opacity: 0; }
+}
+
+/* Tabs: a wooden cutting board */
+.md-tabs {
+  background-color: var(--wood-light);
+  background-image: repeating-linear-gradient(
+    175deg,
+    rgba(139, 90, 43, 0.25) 0 2px,
+    transparent 2px 9px,
+    rgba(139, 90, 43, 0.15) 9px 10px,
+    transparent 10px 17px
+  );
+  border-bottom: 3px solid var(--wood-dark);
+}
+
+.md-tabs__link {
+  color: #3b2412;
+  opacity: 0.85;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: #000;
+  opacity: 1;
+  font-weight: 700;
+}
+
+/* Content background: white kitchen tiles */
+.md-main {
+  background-image:
+    linear-gradient(var(--tile-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tile-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* h1: underlined by a wooden spoon */
+.md-typeset h1 {
+  font-weight: 700;
+  padding-bottom: 0.5em;
+  background-image:
+    radial-gradient(ellipse 22px 7px at calc(100% - 22px) 50%, var(--wood-dark) 98%, transparent 100%),
+    linear-gradient(var(--wood-light), var(--wood-light));
+  background-size: 100% 14px, calc(100% - 30px) 5px;
+  background-position: left bottom, left calc(100% - 4.5px);
+  background-repeat: no-repeat;
+}
+
+/* h2 and h3: kitchen tools in front */
+.md-typeset h2::before {
+  content: "🍳 ";
+}
+
+.md-typeset h3::before {
+  content: "🥄 ";
+}
+
+/* Code blocks: a recipe card */
+.md-typeset pre > code {
+  border-left: 4px solid var(--tomato-red);
+}
+
+/* Images: photos on a plate */
+.md-typeset img:not(.twemoji):not([src*="logo"]) {
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px #ddd, 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Footer: the wooden cutting board again */
+.md-footer {
+  background-color: var(--wood-dark);
+}
+
+/* Respect users that do not want moving things */
+@media (prefers-reduced-motion: reduce) {
+  .md-header__button.md-logo::after { animation: none; opacity: 0; }
+}
