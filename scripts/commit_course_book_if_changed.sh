@@ -16,7 +16,7 @@
 
 set -euo pipefail
 
-course_book_filename="Matlagningkurs.docx"
+course_book_filename="Matlagningskurs.docx"
 
 previous_course_book="$(mktemp --suffix=.docx)"
 if ! git show "HEAD:${course_book_filename}" > "${previous_course_book}" 2> /dev/null; then
