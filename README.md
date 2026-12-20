@@ -9,7 +9,7 @@ at [Uppsala Makerspace](https://www.uppsalamakerspace.se/).
 Document   |File
 -----------|--------------------------------------------------------------
 Lesson card|[Lesson card (`.pdf`)](lektionskort_foer_matlagningskursen.pdf)
-Rules      |[Rules (`.docx`)](koeksregler.docx)
+Rules      |[Rules (`.docx`)](Matlagningskurs.docx)
 
 The documents are leading.
 The course book is a
