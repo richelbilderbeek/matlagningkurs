@@ -45,16 +45,35 @@ if ! unzip -tq "${temporary_filename}" > /dev/null; then
 fi
 mv "${temporary_filename}" "${course_book_filename}"
 
+# Removes all lines from the Markdown heading
+# that contains the given text, including that heading.
+# Keeps all lines if the text is empty.
+remove_from_heading() {
+  local heading_text="$1"
+  if [[ -z "${heading_text}" ]]; then
+    cat
+    return
+  fi
+  awk -v heading_text="${heading_text}" '
+    /^#/ && index($0, heading_text) > 0 { exit }
+    { print }
+  '
+}
+
 # Converts one document to one Markdown page
 #
 # Arguments:
 #   1. document filename, e.g. 'koeksregler.docx'
 #   2. Markdown page name, e.g. 'koeksregler'
 #   3. page title, e.g. 'Köksregler'
+#   4. optional: the heading from which all text is removed,
+#      e.g. 'Vad lagas när? HT 2026'. That heading and all below it
+#      are not shown on the page
 convert_document() {
   local document="$1"
   local page_name="$2"
   local title="$3"
+  local first_removed_heading="${4:-}"
   local markdown_filename="docs/${page_name}.md"
   local media_folder="${page_name}_media"
 
@@ -95,11 +114,12 @@ convert_document() {
       --extract-media="${media_folder}") \
       | sed -E \
         -e 's|<span id="anchor[^"]*"></span>||g' \
-        -e 's|(<img [^>]*) style="[^"]*"|\1|g'
+        -e 's|(<img [^>]*) style="[^"]*"|\1|g' \
+      | remove_from_heading "${first_removed_heading}"
   } > "${markdown_filename}"
 }
 
 # Step 2: convert the local documents
-convert_document "${course_book_filename}" "kursboken" "Kursboken"
+convert_document "${course_book_filename}" "kursboken" "Matlagningsplaner våren 2027" "Vad lagas när? HT 2026"
 convert_document "lektionskort_foer_matlagningskursen.docx" "lektionskort" "Lektionskort"
 convert_document "koeksregler.docx" "koeksregler" "Köksregler"
