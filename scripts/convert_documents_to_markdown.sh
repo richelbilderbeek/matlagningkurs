@@ -54,9 +54,10 @@ remove_from_heading() {
     cat
     return
   fi
+  # Reads all input, so that earlier commands in the pipe can finish
   awk -v heading_text="${heading_text}" '
-    /^#/ && index($0, heading_text) > 0 { exit }
-    { print }
+    /^#/ && index($0, heading_text) > 0 { is_removing = 1 }
+    !is_removing { print }
   '
 }
 
