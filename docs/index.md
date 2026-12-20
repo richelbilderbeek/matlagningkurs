@@ -1,6 +1,6 @@
 # Matlagningskurs
 
-![Logotyp för matlagningskursen](logo/cooking_logo.png)
+![Logotyp för matlagningskursen](logo/cooking_logo.png){ width="150" }
 
 Matlagningskurs på svenska, som en del av
 [Lördagskurserna](https://uppsala-makerspace.github.io/loerdagskurser/)
