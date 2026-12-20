@@ -62,10 +62,17 @@ convert_document() {
     echo "    Ändra i originaldokumentet istället."
     echo ""
     # Run pandoc from within 'docs' so that image paths are relative
+    # Raw HTML is allowed, so that tables with merged cells
+    # become HTML tables instead of '[TABLE]'.
+    # The empty anchors that LibreOffice adds are removed,
+    # as are the fixed image sizes, so images fit on small screens.
     (cd docs && pandoc "../${document}" \
-      --to=gfm-raw_html \
+      --to=gfm \
       --wrap=none \
-      --extract-media="${media_folder}")
+      --extract-media="${media_folder}") \
+      | sed -E \
+        -e 's|<span id="anchor[^"]*"></span>||g' \
+        -e 's|(<img [^>]*) style="[^"]*"|\1|g'
   } > "${markdown_filename}"
 }
 
