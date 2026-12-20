@@ -1,7 +1,9 @@
 # Adapted from https://zensical.org/docs/publish-your-site/#with-github-actions
 #
-# Builds the website on every push to main and every pull request.
-# Only a push to main deploys it.
+# Builds the website on every push to main, every pull request,
+# every day and when started by hand.
+# All of these, except a pull request, deploy it.
+# The daily run makes edits in the Google Doc reach the website.
 #
 # The course book is downloaded from Google Docs.
 # When its content changed, the new version is committed to this repo,
@@ -14,6 +16,9 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Every day at 03:17 UTC
+    - cron: "17 3 * * *"
 
 permissions:
   contents: write
@@ -44,7 +49,7 @@ jobs:
           path: site
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     environment:
       name: github-pages
