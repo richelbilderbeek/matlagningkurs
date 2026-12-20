@@ -12,7 +12,6 @@ Dokument    |Fil                                                                
 ------------|------------------------------------------------------------------------------------------------------------|------------------------------
 Kursboken   |[Kursboken (`.odt`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/matlagningskurs.odt)        |[Kursboken](kursboken.md)
 Lektionskort|[Lektionskort (`.pdf`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.pdf) |[Lektionskort](lektionskort.md)
-Lektionskort|[Lektionskort (`.odt`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.odt) |[Lektionskort](lektionskort.md)
 Lektionskort|[Lektionskort (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.docx)|[Lektionskort](lektionskort.md)
 Köksregler  |[Köksregler (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/koeksregler.docx)         |[Köksregler](koeksregler.md)
 
