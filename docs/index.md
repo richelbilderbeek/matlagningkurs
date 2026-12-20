@@ -8,10 +8,14 @@ på [Uppsala Makerspace](https://www.uppsalamakerspace.se/).
 
 ## Material
 
-Dokument    |Fil
-------------|----------------------------------------------------------------------
-Kursboken   |[Kursboken (`.odt`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/matlagningskurs.odt)
-Lektionskort|[Lektionskort (`.pdf`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.pdf)
-Lektionskort|[Lektionskort (`.odt`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.odt)
-Lektionskort|[Lektionskort (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.docx)
-Köksregler  |[Köksregler (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/koeksregler.docx)
+Dokument    |Fil                                                                                                         |Webbsida
+------------|------------------------------------------------------------------------------------------------------------|------------------------------
+Kursboken   |[Kursboken (`.odt`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/matlagningskurs.odt)        |[Kursboken](kursboken.md)
+Lektionskort|[Lektionskort (`.pdf`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.pdf) |[Lektionskort](lektionskort.md)
+Lektionskort|[Lektionskort (`.odt`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.odt) |[Lektionskort](lektionskort.md)
+Lektionskort|[Lektionskort (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/lektionskort_foer_matlagningskursen.docx)|[Lektionskort](lektionskort.md)
+Köksregler  |[Köksregler (`.docx`)](https://github.com/richelbilderbeek/matlagningkurs/raw/main/koeksregler.docx)         |[Köksregler](koeksregler.md)
+
+Dokumenten är ledande.
+Webbsidorna är maskingenererade från dokumenten
+och kan inte redigeras direkt.

@@ -29,8 +29,13 @@ extra_css = [
   "stylesheets/cooking.css",
 ]
 
+# The pages of the documents are created by
+# scripts/convert_documents_to_markdown.sh
 nav = [
   { "Välkommen" = "index.md" },
+  { "Kursboken" = "kursboken.md" },
+  { "Lektionskort" = "lektionskort.md" },
+  { "Köksregler" = "koeksregler.md" },
 ]
 
 [project.theme]

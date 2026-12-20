@@ -10,3 +10,16 @@ Document   |File
 -----------|--------------------------------------------------------------
 Lesson card|[Lesson card (`.pdf`)](lektionskort_foer_matlagningskursen.pdf)
 Rules      |[Rules (`.docx`)](koeksregler.docx)
+
+The documents are leading.
+The pages of the website are machine-generated from these documents
+by [scripts/convert_documents_to_markdown.sh](scripts/convert_documents_to_markdown.sh),
+which is run by the GitHub Actions script.
+These generated Markdown files are not in this repo.
+
+To build the website locally (requires `pandoc`):
+
+```bash
+./scripts/convert_documents_to_markdown.sh
+zensical serve
+```
