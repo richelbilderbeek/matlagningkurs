@@ -4,8 +4,8 @@
 .cache/
 
 # Machine-generated pages, created by scripts/convert_documents_to_markdown.sh
-/docs/kursboken.md
-/docs/kursboken_media/
+/docs/planer.md
+/docs/planer_media/
 /docs/lektionskort.md
 /docs/lektionskort_media/
 /docs/koeksregler.md

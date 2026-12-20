@@ -33,7 +33,7 @@ extra_css = [
 # scripts/convert_documents_to_markdown.sh
 nav = [
   { "Välkommen" = "index.md" },
-  { "Matlagningsplaner våren 2027" = "kursboken.md" },
+  { "Matlagningsplaner våren 2027" = "planer.md" },
   { "Lektionskort" = "lektionskort.md" },
   { "Köksregler" = "koeksregler.md" },
 ]

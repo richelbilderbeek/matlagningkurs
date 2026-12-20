@@ -61,20 +61,52 @@ remove_from_heading() {
   '
 }
 
+# Keeps only the section under the Markdown heading
+# with exactly the given text, without that heading itself.
+# The section ends at the next heading of the same or a higher level
+# (empty headings are ignored).
+# Keeps all lines if the text is empty.
+keep_only_section() {
+  local heading_text="$1"
+  if [[ -z "${heading_text}" ]]; then
+    cat
+    return
+  fi
+  # Reads all input, so that earlier commands in the pipe can finish
+  awk -v heading_text="${heading_text}" '
+    function heading_level(line) { match(line, /^#+/); return RLENGTH }
+    function heading_title(line) {
+      sub(/^#+[ \t]*/, "", line); sub(/[ \t]+$/, "", line); return line
+    }
+    /^#/ {
+      if (is_in_section && heading_level($0) <= section_level && heading_title($0) != "") {
+        is_in_section = 0; is_done = 1
+      }
+      if (!is_in_section && !is_done && heading_title($0) == heading_text) {
+        is_in_section = 1; section_level = heading_level($0); next
+      }
+    }
+    is_in_section { print }
+  '
+}
+
 # Converts one document to one Markdown page
 #
 # Arguments:
-#   1. document filename, e.g. 'koeksregler.docx'
+#   1. document filename, e.g. 'Matlagningskurs.docx'
 #   2. Markdown page name, e.g. 'koeksregler'
 #   3. page title, e.g. 'Köksregler'
 #   4. optional: the heading from which all text is removed,
 #      e.g. 'Vad lagas när? HT 2026'. That heading and all below it
-#      are not shown on the page
+#      are not shown on the page. Use '' to keep all
+#   5. optional: the heading of the only section to show,
+#      e.g. 'Köksregler'. Use '' to show all sections
 convert_document() {
   local document="$1"
   local page_name="$2"
   local title="$3"
   local first_removed_heading="${4:-}"
+  local section_heading="${5:-}"
   local markdown_filename="docs/${page_name}.md"
   local media_folder="${page_name}_media"
 
@@ -107,6 +139,7 @@ convert_document() {
     # Run pandoc from within 'docs' so that image paths are relative
     # Raw HTML is allowed, so that tables with merged cells
     # become HTML tables instead of '[TABLE]'.
+    # Empty headings are removed.
     # The empty anchors that LibreOffice adds are removed,
     # as are the fixed image sizes, so images fit on small screens.
     (cd docs && pandoc "../${document}" \
@@ -114,13 +147,15 @@ convert_document() {
       --wrap=none \
       --extract-media="${media_folder}") \
       | sed -E \
+        -e '/^#+[[:space:]]*$/d' \
         -e 's|<span id="anchor[^"]*"></span>||g' \
         -e 's|(<img [^>]*) style="[^"]*"|\1|g' \
+      | keep_only_section "${section_heading}" \
       | remove_from_heading "${first_removed_heading}"
   } > "${markdown_filename}"
 }
 
 # Step 2: convert the local documents
-convert_document "${course_book_filename}" "kursboken" "Matlagningsplaner våren 2027" "Vad lagas när? HT 2026"
+convert_document "${course_book_filename}" "planer" "Matlagningsplaner våren 2027" "Vad lagas när? HT 2026"
 convert_document "lektionskort_foer_matlagningskursen.docx" "lektionskort" "Lektionskort"
-convert_document "koeksregler.docx" "koeksregler" "Köksregler"
+convert_document "${course_book_filename}" "koeksregler" "Köksregler" "" "Köksregler"
