@@ -2,8 +2,13 @@
 #
 # Converts the course documents to Markdown pages for the Zensical website.
 #
-# The documents in the root of this repo are leading:
+# The documents are leading:
 # the Markdown pages are generated from them and must not be edited.
+#
+# The course book is a read-only Google Doc. As a first step,
+# this script downloads it to 'Matlagningskurs.docx',
+# so that the document is under version control.
+# All other steps work from that local document.
 # The generated pages are not in the GitHub repo (see .gitignore):
 # the GitHub Actions script runs this script before building the website.
 #
@@ -11,7 +16,7 @@
 #
 #   ./scripts/convert_documents_to_markdown.sh
 #
-# Requires pandoc.
+# Requires curl and pandoc.
 
 set -euo pipefail
 
@@ -21,6 +26,24 @@ if [[ ! -f zensical.toml ]]; then
 fi
 
 repo_url="https://github.com/richelbilderbeek/matlagningkurs"
+
+# The course book, shared as 'Anyone with the link: Viewer'
+course_book_google_doc_url="https://docs.google.com/document/d/121ZobPkcb7urQQOHf5zmyBkdKwDrk3tipoyCZQESNSw/edit?usp=drivesdk"
+course_book_download_url="https://docs.google.com/document/d/121ZobPkcb7urQQOHf5zmyBkdKwDrk3tipoyCZQESNSw/export?format=docx"
+course_book_filename="Matlagningskurs.docx"
+
+# Step 1: download the course book from Google Docs
+echo "Downloading the course book from '${course_book_google_doc_url}' to '${course_book_filename}'"
+temporary_filename="$(mktemp)"
+curl --fail --silent --show-error --location \
+  --output "${temporary_filename}" "${course_book_download_url}"
+if ! unzip -tq "${temporary_filename}" > /dev/null; then
+  echo "ERROR: the download is not a .docx file."
+  echo "Is the Google Doc still shared as 'Anyone with the link: Viewer'?"
+  rm -f "${temporary_filename}"
+  exit 1
+fi
+mv "${temporary_filename}" "${course_book_filename}"
 
 # Converts one document to one Markdown page
 #
@@ -76,6 +99,7 @@ convert_document() {
   } > "${markdown_filename}"
 }
 
-convert_document "Matlagningskurs.docx" "kursboken" "Kursboken"
+# Step 2: convert the local documents
+convert_document "${course_book_filename}" "kursboken" "Kursboken"
 convert_document "lektionskort_foer_matlagningskursen.docx" "lektionskort" "Lektionskort"
 convert_document "koeksregler.docx" "koeksregler" "Köksregler"

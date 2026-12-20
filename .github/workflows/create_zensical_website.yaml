@@ -2,6 +2,10 @@
 #
 # Builds the website on every push to main and every pull request.
 # Only a push to main deploys it.
+#
+# The course book is downloaded from Google Docs.
+# When it changed, the new version is committed to this repo,
+# so that the document is under version control.
 name: Create Zensical website
 
 on:
@@ -12,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,6 +35,18 @@ jobs:
           pip install -r requirements.txt
       - name: Convert the documents to Markdown pages
         run: ./scripts/convert_documents_to_markdown.sh
+      - name: Commit the downloaded course book, if it changed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Matlagningskurs.docx
+          if git diff --cached --quiet; then
+            echo "The course book did not change"
+          else
+            git commit -m "Update Matlagningskurs.docx from Google Docs"
+            git push
+          fi
       - run: zensical build --clean --strict
       - uses: actions/upload-pages-artifact@v4
         with:
