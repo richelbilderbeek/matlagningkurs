@@ -90,6 +90,35 @@ keep_only_section() {
   '
 }
 
+# Removes the section under the Markdown heading
+# with exactly the given text, including that heading.
+# The section ends at the next heading of the same or a higher level
+# (empty headings are ignored).
+# Keeps all lines if the text is empty.
+remove_section() {
+  local heading_text="$1"
+  if [[ -z "${heading_text}" ]]; then
+    cat
+    return
+  fi
+  # Reads all input, so that earlier commands in the pipe can finish
+  awk -v heading_text="${heading_text}" '
+    function heading_level(line) { match(line, /^#+/); return RLENGTH }
+    function heading_title(line) {
+      sub(/^#+[ \t]*/, "", line); sub(/[ \t]+$/, "", line); return line
+    }
+    /^#/ {
+      if (is_in_section && heading_level($0) <= section_level && heading_title($0) != "") {
+        is_in_section = 0
+      }
+      if (!is_in_section && heading_title($0) == heading_text) {
+        is_in_section = 1; section_level = heading_level($0)
+      }
+    }
+    !is_in_section { print }
+  '
+}
+
 # Converts one document to one Markdown page
 #
 # Arguments:
@@ -101,12 +130,15 @@ keep_only_section() {
 #      are not shown on the page. Use '' to keep all
 #   5. optional: the heading of the only section to show,
 #      e.g. 'Köksregler'. Use '' to show all sections
+#   6. optional: the heading of a section to remove,
+#      e.g. 'Anteckningar våren 2027'. Use '' to remove none
 convert_document() {
   local document="$1"
   local page_name="$2"
   local title="$3"
   local first_removed_heading="${4:-}"
   local section_heading="${5:-}"
+  local removed_section_heading="${6:-}"
   local markdown_filename="docs/${page_name}.md"
   local media_folder="${page_name}_media"
 
@@ -151,11 +183,12 @@ convert_document() {
         -e 's|<span id="anchor[^"]*"></span>||g' \
         -e 's|(<img [^>]*) style="[^"]*"|\1|g' \
       | keep_only_section "${section_heading}" \
-      | remove_from_heading "${first_removed_heading}"
+      | remove_from_heading "${first_removed_heading}" \
+      | remove_section "${removed_section_heading}"
   } > "${markdown_filename}"
 }
 
 # Step 2: convert the local documents
-convert_document "${course_book_filename}" "planer" "Matlagningsplaner våren 2027" "Vad lagas när? HT 2026"
+convert_document "${course_book_filename}" "planer" "Matlagningsplaner våren 2027" "Vad lagas när? HT 2026" "" "Anteckningar våren 2027"
 convert_document "lektionskort_foer_matlagningskursen.docx" "lektionskort" "Lektionskort"
 convert_document "${course_book_filename}" "koeksregler" "Köksregler" "" "Köksregler"
