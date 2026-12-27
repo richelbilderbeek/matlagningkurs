@@ -6,6 +6,10 @@ Matlagningskurs på svenska, som en del av
 [Lördagskurserna](https://uppsala-makerspace.github.io/loerdagskurser/)
 på [Uppsala Makerspace](https://www.uppsalamakerspace.se/).
 
+## Recept
+
+Här finns [recept från kursen](recept/index.md) som du kan laga igen hemma.
+
 ## Material
 
 Dokument    |Fil                                                                                                         |Webbsida
