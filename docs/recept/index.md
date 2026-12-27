@@ -12,3 +12,4 @@ Oftast använder vi recept från ICA:s app, men en del recept kommer från andra
 - [Pajdeg med potatis](pajdeg-med-potatis.md)
 - [Pannkakor och crêpes](pannkakor-och-crepes.md)
 - [Scones](scones.md)
+- [Wentelteefjes](wentelteefjes.md)
