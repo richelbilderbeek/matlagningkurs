@@ -18,14 +18,14 @@ Sånt som vi har lagat och bakat på kursen.
 
 ![Pizza med ananas](bilder/pizza-ananas.jpg){ width="500" loading=lazy }
 
-## Chokladkakor, skorpor och syltkakor
+## Chocolate chip cookies, kolasnittar och syltkakor
 
-![Chokladkakor, skorpor och syltkakor](bilder/kakor.jpg){ width="500" loading=lazy }
+![Chocolate chip cookies, kolasnittar och syltkakor](bilder/kakor.jpg){ width="500" loading=lazy }
 
-## Skorpor och syltkakor
+## Biscotti och syltkakor
 
-![Skorpor och syltkakor](bilder/skorpor-och-syltkakor.jpg){ width="500" loading=lazy }
+![Biscotti och syltkakor](bilder/skorpor-och-syltkakor.jpg){ width="500" loading=lazy }
 
-## Saffransskorpor
+## Saffransbiscotti
 
-![Saffransskorpor](bilder/saffransskorpor.jpg){ width="500" loading=lazy }
+![Saffransbiscotti](bilder/saffransskorpor.jpg){ width="500" loading=lazy }
