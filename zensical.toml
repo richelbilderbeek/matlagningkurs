@@ -40,6 +40,7 @@ nav = [
     "recept/index.md",
     { "Cranks bullar" = "recept/cranks-bullar.md" },
     { "Grahamspannkakor" = "recept/grahamspannkakor.md" },
+    { "Grönkålssoppa" = "recept/gronkalssoppa.md" },
     { "Hot dog éclairs" = "recept/hot-dog-eclairs.md" },
     { "Kokosmums" = "recept/kokosmums.md" },
     { "Orange Julius" = "recept/orange-julius.md" },

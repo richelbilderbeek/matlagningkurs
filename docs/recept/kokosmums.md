@@ -33,3 +33,5 @@ Mjuka, fluffiga rutor med kokos och kakao. Cirka 30 bitar. Räkna med ungefär 3
 **Fråga en vuxen:** om det kokande vattnet, elvispen och kniven.
 
 **Källa:** [Recepten.se: Kokosmums](https://www.recepten.se/recept/kokosmums.html)
+
+![Färdiga kokosmums i formen](kokosmums.jpg){ width="400" }
