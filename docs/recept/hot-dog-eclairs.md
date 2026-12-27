@@ -45,6 +45,7 @@ Söta éclairs med chokladkräm, som ser ut som korv med bröd. 20 stycken. Räk
 1. Vispa ner ett ägg i taget, tills smeten är slät.
 1. Spritsa 10 cm långa strängar på plåten.
 1. Grädda i 15 minuter. Sänk till 175° och grädda 25 minuter till. Ta inte ut dem tidigare.
+1. Gör ett litet lufthål i varje skal direkt när de kommer ut ur ugnen, så att ångan släpps ut.
 1. Låt skalen svalna helt.
 
 ## Gör så här: sätt ihop
