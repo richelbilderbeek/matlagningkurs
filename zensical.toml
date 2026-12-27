@@ -50,6 +50,7 @@ nav = [
     { "Scones" = "recept/scones.md" },
     { "Wentelteefjes" = "recept/wentelteefjes.md" },
   ] },
+  { "Bilder från kursen" = "bilder.md" },
 ]
 
 [project.theme]

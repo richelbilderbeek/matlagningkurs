@@ -58,3 +58,5 @@ Söta éclairs med chokladkräm, som ser ut som korv med bröd. 20 stycken. Räk
 **Fråga en vuxen:** om ugnen, spisen, den varma mjölken och kniven.
 
 **Källa:** [Club Crafted: Hot Dog Eclairs](https://www.clubcrafted.com/hot-dog-eclairs/). Måtten är omräknade från amerikanska mått.
+
+![Färdiga hot dog éclairs på ett grönt fat](hot-dog-eclairs.jpg){ width="400" }
