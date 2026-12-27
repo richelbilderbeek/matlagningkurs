@@ -36,6 +36,18 @@ nav = [
   { "Matlagningsplaner våren 2027" = "planer.md" },
   { "Lektionskort" = "lektionskort.md" },
   { "Köksregler" = "koeksregler.md" },
+  { "Recept" = [
+    "recept/index.md",
+    { "Cranks bullar" = "recept/cranks-bullar.md" },
+    { "Grahamspannkakor" = "recept/grahamspannkakor.md" },
+    { "Hot dog éclairs" = "recept/hot-dog-eclairs.md" },
+    { "Kokosmums" = "recept/kokosmums.md" },
+    { "Orange Julius" = "recept/orange-julius.md" },
+    { "Ostkaka" = "recept/ostkaka.md" },
+    { "Pajdeg med potatis" = "recept/pajdeg-med-potatis.md" },
+    { "Pannkakor och crêpes" = "recept/pannkakor-och-crepes.md" },
+    { "Scones" = "recept/scones.md" },
+  ] },
 ]
 
 [project.theme]
