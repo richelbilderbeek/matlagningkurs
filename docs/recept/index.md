@@ -1,6 +1,6 @@
 # Recept
 
-Recept att laga igen hemma, i alfabetisk ordning.
+Oftast använder vi recept från ICA:s app, men en del recept kommer från andra ställen, och dem lägger vi upp här. Recepten står i alfabetisk ordning, så att du kan laga dem igen hemma.
 
 - [Cranks bullar](cranks-bullar.md)
 - [Grahamspannkakor](grahamspannkakor.md)
