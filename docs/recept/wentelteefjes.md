@@ -1,18 +1,18 @@
 # Wentelteefjes
 
-Holländska fattiga riddare med kanel, så som man gör dem i Friesland. 2 portioner. Tar cirka 10 minuter.
+Holländska fattiga riddare med kanel, så som man gör dem i Friesland. 4 portioner. Tar cirka 20 minuter.
 
 ⚠️ **Allergener:** gluten (vete), ägg och mjölk. Kontrollera även brödets och strösslets förpackningar.
 
 ## Ingredienser
 
-- 1 ägg
-- 1,25 dl mjölk
-- 1 msk strösocker
-- ½ tsk mald kanel
-- 1 krm salt
-- 4 skivor gammalt vitt bröd (i Friesland används ett sött sockerbröd)
-- 40 g smör
+- 2 ägg
+- 2,5 dl mjölk
+- 2 msk strösocker
+- 1 tsk mald kanel
+- 2 krm salt
+- 8 skivor gammalt vitt bröd (i Friesland används ett sött sockerbröd)
+- 80 g smör
 
 ## Till servering
 
@@ -23,9 +23,9 @@ Holländska fattiga riddare med kanel, så som man gör dem i Friesland. 2 porti
 1. Vispa ihop ägg, mjölk, socker, kanel och salt i en djup tallrik.
 1. Skär brödskivorna diagonalt i två halvor.
 1. Lägg 4 halvor i äggmjölken i 2 minuter. Vänd dem efter halva tiden.
-1. Smält hälften av smöret i en stekpanna på medelhög värme.
+1. Smält en fjärdedel av smöret i en stekpanna på medelhög värme.
 1. Stek brödet tills det är brunt på båda sidor.
-1. Gör likadant med resten av brödet och smöret.
+1. Gör likadant tre gånger till, tills allt bröd är stekt.
 1. Servera varma med sirap, muisjes eller kanelsocker.
 
 **Fråga en vuxen:** om spisen, den heta stekpannan och kniven.
